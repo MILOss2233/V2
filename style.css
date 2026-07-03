@@ -1,0 +1,1676 @@
+/*==================================================
+                VARIABLES
+==================================================*/
+
+:root{
+
+    --background:#050816;
+    --background2:#0B1126;
+
+    --cream:#F7E7CE;
+    --cream-dark:#D8BA91;
+
+    --gold:#FFD56B;
+
+    --text:#FFFFFF;
+    --text-soft:#D7D7D7;
+
+    --shadow:rgba(0,0,0,.45);
+
+    --transition:.35s ease;
+
+}
+
+/*==================================================
+                RESET
+==================================================*/
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    width:100%;
+    height:100vh;
+
+    overflow:hidden;
+
+    font-family:'Poppins',sans-serif;
+
+    background:
+        radial-gradient(circle at top,#162042 0%,#090D1F 45%,#04060F 100%);
+
+    color:var(--text);
+
+}
+
+/*==================================================
+                ELEMENTOS
+==================================================*/
+
+button{
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    font-family:inherit;
+
+}
+
+img{
+
+    display:block;
+
+    max-width:100%;
+
+}
+
+section{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+
+    height:100%;
+
+}
+
+.hidden{
+
+    display:none !important;
+
+}
+
+/*==================================================
+                LOADER
+==================================================*/
+
+#loader{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#02040C;
+
+    z-index:99999;
+
+    animation:loaderOut .8s forwards;
+
+    animation-delay:2s;
+
+}
+
+.loader-content{
+
+    text-align:center;
+
+}
+
+.loader-content h1{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:64px;
+
+    color:var(--cream);
+
+    margin-bottom:12px;
+
+    letter-spacing:2px;
+
+}
+
+.loader-content p{
+
+    color:var(--text-soft);
+
+    font-size:18px;
+
+}
+
+/*==================================================
+            INTRO Y UNIVERSO
+==================================================*/
+
+#intro{
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    z-index:5;
+
+}
+
+#start{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:10;
+
+}
+
+#universe{
+
+    display:none;
+
+    position:absolute;
+
+    inset:0;
+
+    overflow:hidden;
+
+}
+
+/*==================================================
+                FONDO ESPACIAL
+==================================================*/
+
+#space{
+
+    position:absolute;
+
+    inset:0;
+
+    overflow:hidden;
+
+}
+
+#stars{
+
+    position:absolute;
+
+    inset:0;
+
+    background-image:
+        radial-gradient(2px 2px at 10% 20%,white,transparent),
+        radial-gradient(2px 2px at 30% 60%,white,transparent),
+        radial-gradient(1px 1px at 70% 15%,white,transparent),
+        radial-gradient(2px 2px at 90% 35%,white,transparent),
+        radial-gradient(1px 1px at 50% 80%,white,transparent);
+
+    background-size:350px 350px;
+
+    opacity:.75;
+
+    animation:starsMove 120s linear infinite;
+
+}
+
+#nebula{
+
+    position:absolute;
+
+    width:900px;
+
+    height:900px;
+
+    left:50%;
+
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(circle,
+    rgba(90,80,255,.25),
+    rgba(180,70,255,.12),
+    transparent 70%);
+
+    filter:blur(70px);
+
+}
+
+#particles{
+
+    position:absolute;
+
+    inset:0;
+
+}
+
+/*==================================================
+                MODALES
+==================================================*/
+
+#cardModal,
+#finalModal{
+
+    display:none;
+
+    position:fixed;
+
+    inset:0;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:rgba(0,0,0,.75);
+
+    backdrop-filter:blur(10px);
+
+    z-index:999;
+
+}
+
+/*==================================================
+                ANIMACIONES
+==================================================*/
+
+@keyframes loaderOut{
+
+    to{
+
+        opacity:0;
+
+        visibility:hidden;
+
+    }
+
+}
+
+@keyframes starsMove{
+
+    from{
+
+        transform:translateY(0);
+
+    }
+
+    to{
+
+        transform:translateY(-350px);
+
+    }
+
+}
+/*==================================================
+                CARTA INICIAL
+==================================================*/
+
+.envelope{
+
+    position:relative;
+
+    width:340px;
+    height:230px;
+
+    cursor:pointer;
+
+    perspective:1200px;
+
+    animation:envelopeFloat 5s ease-in-out infinite;
+
+    transition:.35s;
+
+}
+
+.envelope:hover{
+
+    transform:scale(1.05);
+
+}
+
+/*------------------------------
+            SOMBRA
+------------------------------*/
+
+.envelope-shadow{
+
+    position:absolute;
+
+    width:260px;
+    height:28px;
+
+    left:50%;
+    bottom:-18px;
+
+    transform:translateX(-50%);
+
+    border-radius:50%;
+
+    background:rgba(0,0,0,.45);
+
+    filter:blur(16px);
+
+}
+
+/*------------------------------
+        PARTE TRASERA
+------------------------------*/
+
+.envelope-back{
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:18px;
+
+    background:linear-gradient(
+        145deg,
+        #F8EAD6,
+        #E4C79E
+    );
+
+    box-shadow:
+        inset 0 2px 8px rgba(255,255,255,.45),
+        0 18px 35px rgba(0,0,0,.35);
+
+}
+
+/*------------------------------
+            CARTA
+------------------------------*/
+
+.letter{
+
+    position:absolute;
+
+    left:6%;
+    bottom:8%;
+
+    width:88%;
+    height:85%;
+
+    background:#ffffff;
+
+    border-radius:12px;
+
+    padding:22px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    color:#222;
+
+    transition:.8s ease;
+
+    z-index:2;
+
+}
+
+.letter h2{
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:36px;
+
+    margin-bottom:14px;
+
+}
+
+.letter p{
+
+    font-size:15px;
+
+    line-height:1.6;
+
+    color:#444;
+
+    margin-bottom:20px;
+
+}
+
+.letter span{
+
+    color:#6D28D9;
+
+    font-weight:600;
+
+}
+
+/*------------------------------
+        FRENTE DEL SOBRE
+------------------------------*/
+
+.envelope-front{
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:18px;
+
+    background:linear-gradient(
+        155deg,
+        #D9B88F,
+        #C69668
+    );
+
+    clip-path:polygon(
+        0 100%,
+        50% 55%,
+        100% 100%
+    );
+
+    z-index:5;
+
+}
+
+/*------------------------------
+        TAPA
+------------------------------*/
+
+.envelope-flap{
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:18px;
+
+    background:linear-gradient(
+        180deg,
+        #EFD8B9,
+        #D6A978
+    );
+
+    clip-path:polygon(
+        0 0,
+        50% 58%,
+        100% 0
+    );
+
+    transform-origin:top;
+
+    transition:1s ease;
+
+    z-index:6;
+
+}
+
+/*------------------------------
+        SELLO
+------------------------------*/
+
+.envelope::after{
+
+    content:"❤";
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-15%);
+
+    width:34px;
+    height:34px;
+
+    border-radius:50%;
+
+    background:#8B0000;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:16px;
+
+    box-shadow:
+        0 0 12px rgba(139,0,0,.5);
+
+    z-index:7;
+
+}
+
+/*------------------------------
+        BRILLO
+------------------------------*/
+
+.envelope::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-3px;
+
+    border-radius:20px;
+
+    background:linear-gradient(
+        45deg,
+        transparent,
+        rgba(255,255,255,.45),
+        transparent
+    );
+
+    opacity:0;
+
+    transition:.5s;
+
+}
+
+.envelope:hover::before{
+
+    opacity:1;
+
+}
+
+/*------------------------------
+        ESTADO ABIERTO
+------------------------------*/
+
+.envelope.open .envelope-flap{
+
+    transform:rotateX(180deg);
+
+}
+
+.envelope.open .letter{
+
+    transform:translateY(-90px);
+
+}
+
+/*------------------------------
+        ANIMACIONES
+------------------------------*/
+
+@keyframes envelopeFloat{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-10px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+/*==================================================
+                BLOQUE 3
+         UNIVERSO + CARTAS ORBITANDO
+==================================================*/
+
+/* Universo */
+
+#universe{
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    background:
+    radial-gradient(circle at center,
+    #10193d 0%,
+    #070b18 45%,
+    #020308 100%);
+
+}
+
+/* Espacio */
+
+#space{
+
+    position:relative;
+
+    width:100%;
+
+    height:100%;
+
+    overflow:hidden;
+
+}
+
+/* Nebulosa */
+
+#nebula{
+
+    animation:nebulaMove 18s ease-in-out infinite;
+
+}
+
+/* Cartas */
+
+#lettersContainer{
+
+    position:absolute;
+
+    inset:0;
+
+}
+
+/* Carta individual */
+
+.spaceLetter{
+
+    position:absolute;
+
+    width:82px;
+
+    height:58px;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    animation:letterFloat 5s ease-in-out infinite;
+
+}
+
+.spaceLetter:hover{
+
+    transform:scale(1.18);
+
+    filter:drop-shadow(0 0 18px rgba(255,255,255,.7));
+
+}
+
+/* Centro */
+
+#finalLetter{
+
+    position:absolute;
+
+    left:50%;
+
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    z-index:100;
+
+}
+
+/* Carta dorada */
+
+.goldEnvelope{
+
+    width:190px;
+
+    height:120px;
+
+    border-radius:14px;
+
+    background:linear-gradient(
+        135deg,
+        #FFD56B,
+        #FFF2B8
+    );
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    font-weight:bold;
+
+    color:#2d2d2d;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 0 20px rgba(255,213,107,.45);
+
+    transition:.4s;
+
+    animation:pulseGold 3s infinite;
+
+}
+
+.goldEnvelope:hover{
+
+    transform:scale(1.08);
+
+}
+
+/* Planetas */
+
+.planet{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    opacity:.8;
+
+}
+
+.planet1{
+
+    width:220px;
+
+    height:220px;
+
+    left:-70px;
+
+    top:90px;
+
+    background:
+    radial-gradient(circle,
+    #6D28D9,
+    #312E81);
+
+}
+
+.planet2{
+
+    width:140px;
+
+    height:140px;
+
+    right:120px;
+
+    bottom:120px;
+
+    background:
+    radial-gradient(circle,
+    #2563EB,
+    #172554);
+
+}
+
+/* Estrellas fugaces */
+
+.shootingStar{
+
+    position:absolute;
+
+    width:180px;
+
+    height:2px;
+
+    background:
+    linear-gradient(to right,
+    white,
+    transparent);
+
+    transform:rotate(-35deg);
+
+    opacity:0;
+
+    animation:shoot 10s linear infinite;
+
+}
+
+.shootingStar:nth-child(2){
+
+    animation-delay:4s;
+
+}
+
+.shootingStar:nth-child(3){
+
+    animation-delay:8s;
+
+}
+
+/* Animaciones */
+
+@keyframes pulseGold{
+
+    0%{
+
+        box-shadow:0 0 18px rgba(255,213,107,.35);
+
+    }
+
+    50%{
+
+        box-shadow:0 0 45px rgba(255,213,107,.9);
+
+    }
+
+    100%{
+
+        box-shadow:0 0 18px rgba(255,213,107,.35);
+
+    }
+
+}
+
+@keyframes nebulaMove{
+
+    0%{
+
+        transform:translate(-50%,-50%) scale(1);
+
+    }
+
+    50%{
+
+        transform:translate(-50%,-50%) scale(1.08);
+
+    }
+
+    100%{
+
+        transform:translate(-50%,-50%) scale(1);
+
+    }
+
+}
+
+@keyframes shoot{
+
+    0%{
+
+        left:-250px;
+
+        top:-150px;
+
+        opacity:0;
+
+    }
+
+    15%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        left:1800px;
+
+        top:900px;
+
+        opacity:0;
+
+    }
+
+}
+/*==================================================
+                BLOQUE 4
+        CARTAS + MODALES
+==================================================*/
+
+/* Contenedor de cartas */
+
+#lettersContainer{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+}
+
+/* Cada carta */
+
+.spaceLetter{
+
+    position:absolute;
+
+    width:85px;
+
+    height:60px;
+
+    pointer-events:auto;
+
+    transition:.35s;
+
+}
+
+.spaceLetter:hover{
+
+    transform:scale(1.15) rotate(-3deg);
+
+}
+
+/* Partes del sobre */
+
+.spaceLetter .back{
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:8px;
+
+    background:linear-gradient(145deg,#F8EAD6,#E6CAA3);
+
+}
+
+.spaceLetter .front{
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:8px;
+
+    background:linear-gradient(160deg,#DAB88D,#C79667);
+
+    clip-path:polygon(0 100%,50% 55%,100% 100%);
+
+}
+
+.spaceLetter .flap{
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:8px;
+
+    background:linear-gradient(#F2DDC2,#D8AE80);
+
+    clip-path:polygon(0 0,50% 60%,100% 0);
+
+}
+
+.spaceLetter .seal{
+
+    position:absolute;
+
+    width:18px;
+
+    height:18px;
+
+    border-radius:50%;
+
+    background:#8B0000;
+
+    left:50%;
+
+    top:28px;
+
+    transform:translateX(-50%);
+
+    box-shadow:0 0 10px rgba(255,0,0,.5);
+
+}
+
+/*==================================================
+                MODAL
+==================================================*/
+
+#cardModal{
+
+    position:fixed;
+
+    inset:0;
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:rgba(0,0,0,.82);
+
+    backdrop-filter:blur(12px);
+
+    z-index:9999;
+
+}
+
+.modal-content{
+
+    width:min(700px,92%);
+
+    background:white;
+
+    color:#222;
+
+    border-radius:18px;
+
+    padding:28px;
+
+    position:relative;
+
+    animation:modalOpen .45s ease;
+
+    box-shadow:0 25px 60px rgba(0,0,0,.45);
+
+}
+
+.modal-content img{
+
+    width:100%;
+
+    max-height:320px;
+
+    object-fit:cover;
+
+    border-radius:14px;
+
+    margin-bottom:18px;
+
+}
+
+.modal-content h2{
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:40px;
+
+    margin-bottom:15px;
+
+}
+
+.modal-content p{
+
+    font-size:17px;
+
+    line-height:1.8;
+
+    color:#444;
+
+}
+
+/*==================================================
+            BOTONES
+==================================================*/
+
+.close-btn{
+
+    position:absolute;
+
+    top:15px;
+
+    right:15px;
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:50%;
+
+    background:#F1F1F1;
+
+    color:#333;
+
+    font-size:18px;
+
+    transition:.3s;
+
+}
+
+.close-btn:hover{
+
+    background:#8B0000;
+
+    color:white;
+
+    transform:rotate(90deg);
+
+}
+
+.backButton{
+
+    margin-top:25px;
+
+    padding:12px 24px;
+
+    border-radius:30px;
+
+    background:#6D28D9;
+
+    color:white;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.backButton:hover{
+
+    transform:translateY(-2px);
+
+    background:#7C3AED;
+
+}
+
+/*==================================================
+            DECLARACIÓN FINAL
+==================================================*/
+
+#finalModal{
+
+    position:fixed;
+
+    inset:0;
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:rgba(0,0,0,.88);
+
+    backdrop-filter:blur(12px);
+
+    z-index:10000;
+
+}
+
+.final-content{
+
+    width:min(850px,94%);
+
+    background:linear-gradient(180deg,#FFFDF8,#F9F1E1);
+
+    border-radius:22px;
+
+    padding:35px;
+
+    text-align:center;
+
+    color:#222;
+
+    position:relative;
+
+    animation:modalOpen .5s ease;
+
+}
+
+.final-content h1{
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:54px;
+
+    margin-bottom:20px;
+
+}
+
+.final-content img{
+
+    width:220px;
+
+    height:220px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    margin:0 auto 25px;
+
+    border:6px solid #FFD56B;
+
+}
+
+#finalMessage{
+
+    font-size:18px;
+
+    line-height:1.9;
+
+    max-width:650px;
+
+    margin:auto;
+
+}
+
+/*==================================================
+            BOTONES FINALES
+==================================================*/
+
+.answerButtons{
+
+    margin-top:35px;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+.answerButtons button{
+
+    padding:15px 35px;
+
+    border-radius:40px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    transition:.35s;
+
+}
+
+#yesButton{
+
+    background:#FF4F81;
+
+    color:white;
+
+}
+
+#alsoYesButton{
+
+    background:#FFD56B;
+
+    color:#222;
+
+}
+
+.answerButtons button:hover{
+
+    transform:scale(1.08);
+
+}
+
+/*==================================================
+            ANIMACIONES
+==================================================*/
+
+@keyframes modalOpen{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.85);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+/*==================================================
+                BLOQUE 5
+        EFECTOS + RESPONSIVE
+==================================================*/
+
+/*=====================================
+        CORAZONES
+=====================================*/
+
+#hearts{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+}
+
+.heart{
+
+    position:absolute;
+
+    color:#ff4f81;
+
+    font-size:20px;
+
+    animation:heartUp 5s linear forwards;
+
+}
+
+@keyframes heartUp{
+
+    0%{
+
+        opacity:0;
+
+        transform:
+        translateY(0)
+        scale(.5);
+
+    }
+
+    20%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:
+        translateY(-500px)
+        scale(1.6)
+        rotate(360deg);
+
+    }
+
+}
+
+/*=====================================
+        DESTELLOS
+=====================================*/
+
+#sparkles{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+}
+
+.sparkle{
+
+    position:absolute;
+
+    width:4px;
+
+    height:4px;
+
+    border-radius:50%;
+
+    background:white;
+
+    box-shadow:
+
+        0 0 12px white;
+
+    animation:
+
+        sparkle 2s infinite;
+
+}
+
+@keyframes sparkle{
+
+    0%{
+
+        transform:scale(0);
+
+        opacity:0;
+
+    }
+
+    50%{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:scale(0);
+
+        opacity:0;
+
+    }
+
+}
+
+/*=====================================
+        ESTRELLAS FUGACES
+=====================================*/
+
+#shootingStars{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+}
+
+.shootingStar{
+
+    position:absolute;
+
+    width:220px;
+
+    height:2px;
+
+    background:
+
+        linear-gradient(
+
+        to right,
+
+        white,
+
+        transparent);
+
+    opacity:0;
+
+    transform:rotate(-35deg);
+
+    animation:
+
+        shootingStar 10s linear infinite;
+
+}
+
+.shootingStar:nth-child(2){
+
+    animation-delay:3s;
+
+}
+
+.shootingStar:nth-child(3){
+
+    animation-delay:7s;
+
+}
+
+@keyframes shootingStar{
+
+    0%{
+
+        left:-250px;
+
+        top:-120px;
+
+        opacity:0;
+
+    }
+
+    15%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        left:1800px;
+
+        top:900px;
+
+        opacity:0;
+
+    }
+
+}
+
+/*=====================================
+        EFECTOS DE TEXTO
+=====================================*/
+
+.glow{
+
+    text-shadow:
+
+        0 0 10px white,
+
+        0 0 20px white,
+
+        0 0 40px #6D28D9;
+
+}
+
+/*=====================================
+        SCROLL
+=====================================*/
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#666;
+
+    border-radius:20px;
+
+}
+
+/*=====================================
+        RESPONSIVE
+=====================================*/
+
+@media(max-width:900px){
+
+    .envelope{
+
+        transform:scale(.82);
+
+    }
+
+    .modal-content{
+
+        padding:22px;
+
+    }
+
+    .modal-content h2{
+
+        font-size:32px;
+
+    }
+
+    .final-content h1{
+
+        font-size:40px;
+
+    }
+
+}
+
+@media(max-width:600px){
+
+    .envelope{
+
+        width:280px;
+
+        height:190px;
+
+    }
+
+    .letter h2{
+
+        font-size:30px;
+
+    }
+
+    .letter p{
+
+        font-size:14px;
+
+    }
+
+    .goldEnvelope{
+
+        width:160px;
+
+        height:100px;
+
+        font-size:17px;
+
+    }
+
+    .modal-content{
+
+        width:95%;
+
+    }
+
+    .answerButtons{
+
+        flex-direction:column;
+
+    }
+
+    .answerButtons button{
+
+        width:100%;
+
+    }
+
+}
+
+/*=====================================
+        FIN DEL CSS
+=====================================*/

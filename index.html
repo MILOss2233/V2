@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Para Eli ❤️</title>
+
+    <meta name="description" content="Un pequeño universo hecho especialmente para Eli.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- ===============================
+            PANTALLA DE CARGA
+    ================================ -->
+
+    <div id="loader">
+
+        <div class="loader-content">
+
+            <div class="loader-stars"></div>
+
+            <h1>Para Eli ❤️</h1>
+
+            <p>Cargando un pequeño universo...</p>
+
+        </div>
+
+    </div>
+
+
+
+
+
+    <!-- ===============================
+            INTRODUCCIÓN
+    ================================ -->
+
+    <section id="intro">
+
+        <div class="intro-content">
+
+            <p class="intro-text"></p>
+
+        </div>
+
+    </section>
+
+
+
+
+
+    <!-- ===============================
+            CARTA INICIAL
+    ================================ -->
+
+    <section id="start">
+
+        <div class="envelope" id="openEnvelope">
+
+            <div class="envelope-shadow"></div>
+
+            <div class="envelope-back"></div>
+
+            <div class="letter">
+
+                <h2>Para Eli ❤️</h2>
+
+                <p>
+
+                    Antes de abrir esta carta...
+
+                    quiero que sepas que hice todo esto pensando en ti.
+
+                </p>
+
+                <span>Haz clic para comenzar</span>
+
+            </div>
+
+            <div class="envelope-front"></div>
+
+            <div class="envelope-flap"></div>
+
+        </div>
+
+    </section>
+
+
+
+
+
+    <!-- ===============================
+            UNIVERSO
+    ================================ -->
+
+    <section id="universe">
+
+        <div id="space">
+
+            <!-- Estrellas -->
+            <div id="stars"></div>
+
+            <!-- Nebulosas -->
+            <div id="nebula"></div>
+
+            <!-- Partículas -->
+            <div id="particles"></div>
+
+
+
+
+
+            <!-- Cartas -->
+
+            <div id="lettersContainer">
+
+                <!-- Las cartas aparecerán con JavaScript -->
+
+            </div>
+
+
+
+
+
+            <!-- Carta final -->
+
+            <div id="finalLetter">
+
+                <div class="goldEnvelope">
+
+                    <span>✨ La última carta ✨</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+
+    <!-- ===============================
+            MODAL CARTAS
+    ================================ -->
+
+    <div id="cardModal">
+
+        <div class="modal-content">
+
+            <button class="close-btn" id="closeCard">
+
+                ✕
+
+            </button>
+
+            <img
+                id="cardImage"
+                src=""
+                alt="Foto">
+
+            <h2 id="cardTitle">
+
+                Título
+
+            </h2>
+
+            <p id="cardMessage">
+
+                Mensaje...
+
+            </p>
+
+<button class="backButton" id="backUniverse">
+    ← Volver al universo
+</button>
+
+        </div>
+
+    </div>
+
+
+
+
+
+    <!-- ===============================
+            DECLARACIÓN FINAL
+    ================================ -->
+
+    <div id="finalModal">
+
+        <div class="final-content">
+
+            <button class="close-btn" id="closeFinal">
+
+                ✕
+
+            </button>
+
+            <h1>
+
+                Para Elizabeth
+
+            </h1>
+
+            <img
+                id="finalImage"
+                src="img/eli.jpg"
+                alt="Eli">
+
+            <div id="finalMessage">
+
+            </div>
+
+            <div class="answerButtons">
+
+                <button id="yesButton">
+
+                    Sí, quiero
+
+                </button>
+
+                <button id="alsoYesButton">
+
+                    También quiero
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+
+
+    <!-- ===============================
+            EFECTOS
+    ================================ -->
+
+    <div id="hearts"></div>
+
+    <div id="shootingStars"></div>
+
+    <div id="sparkles"></div>
+
+
+
+
+
+    <!-- ===============================
+            AUDIO
+    ================================ -->
+
+    <audio id="backgroundMusic" loop>
+
+        <source src="audio/golde.mp3" type="audio/mpeg">
+
+    </audio>
+
+
+
+
+
+    <!-- ===============================
+            JAVASCRIPT
+    ================================ -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
